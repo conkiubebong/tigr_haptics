@@ -1,0 +1,41 @@
+"""Haptic feedback stubs for Windows and Linux.
+
+On Windows and Linux these functions are intentional no-ops: the platform does
+not expose a user-space vibration API that a CLI process can reach.  On Android
+use ``haptics_android`` instead, which calls ``cmd vibrator vibrate``.
+
+All four functions return immediately without error so callers can call them
+unconditionally and add the Android backend only when targeting Android.
+
+Origin: behaviour modelled on tauri-plugin-haptics (MIT/Apache-2.0).
+  https://github.com/tauri-apps/tauri-plugin-haptics
+No code is copied; only the API shape is reused.
+"""
+
+
+def haptic_vibrate(ms: int) -> None:
+    """Vibrate for ``ms`` milliseconds.  No-op on Windows and Linux."""
+    return
+
+
+def haptic_impact(style: str = "medium") -> None:
+    """Trigger an impact feedback of the given intensity.
+
+    ``style`` is ``"light"`` (20 ms), ``"medium"`` (50 ms) or ``"heavy"``
+    (100 ms).  No-op on Windows and Linux.
+    """
+    return
+
+
+def haptic_notification(type: str = "success") -> None:
+    """Trigger a notification feedback pattern.
+
+    ``type`` is ``"success"``, ``"warning"`` or ``"error"``.
+    No-op on Windows and Linux.
+    """
+    return
+
+
+def haptic_selection() -> None:
+    """Trigger a selection-changed feedback (10 ms).  No-op on Windows and Linux."""
+    return
