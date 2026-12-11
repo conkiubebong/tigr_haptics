@@ -4,7 +4,8 @@
   "latest": "",
   "versions": {},
   "imports": [
-    "haptics"
+    "haptics",
+    "haptics_android"
   ],
   "verified_targets": []
 }

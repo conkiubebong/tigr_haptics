@@ -1,0 +1,89 @@
+"""Tests for haptics.tg (the stub / no-op backend).
+
+All four public functions must return without raising an error on Windows and
+Linux.  Verified targets: windows-x64.
+"""
+
+import haptics
+
+
+def test_haptic_vibrate_zero() -> None:
+    """Zero milliseconds is a valid call and must not crash."""
+    haptics.haptic_vibrate(0)
+
+
+def test_haptic_vibrate_positive() -> None:
+    """A positive duration must not crash."""
+    haptics.haptic_vibrate(100)
+
+
+def test_haptic_vibrate_negative() -> None:
+    """Negative duration must not crash."""
+    haptics.haptic_vibrate(-1)
+
+
+def test_haptic_impact_default() -> None:
+    haptics.haptic_impact()
+
+
+def test_haptic_impact_light() -> None:
+    haptics.haptic_impact("light")
+
+
+def test_haptic_impact_medium() -> None:
+    haptics.haptic_impact("medium")
+
+
+def test_haptic_impact_heavy() -> None:
+    haptics.haptic_impact("heavy")
+
+
+def test_haptic_impact_unknown() -> None:
+    """An unknown style must not crash."""
+    haptics.haptic_impact("ultra")
+
+
+def test_haptic_notification_default() -> None:
+    haptics.haptic_notification()
+
+
+def test_haptic_notification_success() -> None:
+    haptics.haptic_notification("success")
+
+
+def test_haptic_notification_warning() -> None:
+    haptics.haptic_notification("warning")
+
+
+def test_haptic_notification_error() -> None:
+    haptics.haptic_notification("error")
+
+
+def test_haptic_notification_unknown() -> None:
+    """An unknown type must not crash."""
+    haptics.haptic_notification("critical")
+
+
+def test_haptic_selection() -> None:
+    haptics.haptic_selection()
+
+
+def _run_all() -> None:
+    test_haptic_vibrate_zero()
+    test_haptic_vibrate_positive()
+    test_haptic_vibrate_negative()
+    test_haptic_impact_default()
+    test_haptic_impact_light()
+    test_haptic_impact_medium()
+    test_haptic_impact_heavy()
+    test_haptic_impact_unknown()
+    test_haptic_notification_default()
+    test_haptic_notification_success()
+    test_haptic_notification_warning()
+    test_haptic_notification_error()
+    test_haptic_notification_unknown()
+    test_haptic_selection()
+    print("all haptics stub tests passed")
+
+
+_run_all()
