@@ -1,10 +1,8 @@
 # tigr-haptics
 
-Haptic feedback for Android and iOS: vibrate, impact, notification and selection.
+Haptic feedback calls for Tigr: vibrate, impact, notification and selection.
 
-On **Android 11+** the module calls `cmd vibrator vibrate <ms>` via a shell spawn.  On **Windows and Linux** every function is a no-op so callers can use a single code path in cross-platform projects and add the Android backend without conditional logic.
-
-API modelled on [tauri-plugin-haptics](https://github.com/tauri-apps/tauri-plugin-haptics) (MIT/Apache-2.0).  No code is copied.
+`import haptics` gives no-op functions that do nothing on any target, so a program can call them unconditionally. An Android backend that runs `cmd vibrator vibrate` is in the source, but **it does not build for Android targets yet** (see [Android backend](haptics/docs/android.md)). There is no iOS backend. The tests pass on Windows x64 and Linux x64.
 
 ## Install
 
@@ -12,55 +10,23 @@ API modelled on [tauri-plugin-haptics](https://github.com/tauri-apps/tauri-plugi
 daomai install tigr-haptics
 ```
 
-## Import
+## Quick start
 
-### All platforms (no-op stubs)
+```tigr
+from haptics import haptic_impact
 
-```python
-import haptics
+def main() -> None:
+    haptic_impact("medium")    # returns at once, no vibration
+    print("done")
 
-haptics.haptic_vibrate(100)
-haptics.haptic_impact("medium")
-haptics.haptic_notification("success")
-haptics.haptic_selection()
+main()
 ```
 
-### Android (real vibration)
+## Imports
 
-```python
-import haptics_android
+| Import | Gives | Page |
+|---|---|---|
+| `haptics` | the four functions as no-ops | [Usage](haptics/docs/usage.md) |
+| `haptics.haptics_android` | the same four functions through `cmd vibrator` | [Android backend](haptics/docs/android.md) |
 
-haptics_android.haptic_vibrate(100)
-haptics_android.haptic_impact("medium")
-haptics_android.haptic_notification("success")
-haptics_android.haptic_selection()
-```
-
-## API
-
-Both `haptics` and `haptics_android` expose the same four functions:
-
-| Function | Description |
-| --- | --- |
-| `haptic_vibrate(ms: int)` | Vibrate for `ms` milliseconds. Values ≤ 0 are ignored. |
-| `haptic_impact(style: str = "medium")` | Impact feedback: `"light"` (20 ms), `"medium"` (50 ms), `"heavy"` (100 ms). |
-| `haptic_notification(type: str = "success")` | Notification pattern: `"success"` (50 ms), `"warning"` (80 ms), `"error"` (100 ms). |
-| `haptic_selection()` | Selection-changed tick (10 ms). |
-
-## Android backend
-
-`haptics_android` requires `tigr-process` (for `proc_linux` and `proc_command`) and targets android-arm64 and android-armv7.  It runs:
-
-```
-cmd vibrator vibrate <ms>
-```
-
-The call times out after 2 seconds and failures are silently ignored, so a missing vibrator service does not crash the application.
-
-## Origin
-
-API shape modelled on tauri-plugin-haptics (MIT/Apache-2.0):
-- iOS: `UIImpactFeedbackGenerator`, `UINotificationFeedbackGenerator`
-- Android: `Vibrator` / `VibrationEffect` (API 26+), `HapticFeedbackConstants`
-
-No upstream code is copied.  The upstream license text is not required because nothing is reproduced.
+Full index: [haptics/docs/README.md](haptics/docs/README.md). Licence: MIT or Apache-2.0.

@@ -1,27 +1,27 @@
 # Module map
 
-Distribution `tigr-haptics`; imports `haptics` (stub, all platforms) and `haptics_android` (Android 11+).
+Distribution `tigr-haptics`; import `haptics` (no-op stubs) and its submodule `haptics.haptics_android` (Android backend, does not build for Android yet, see [docs/android.md](docs/android.md)).
 
 ## Capabilities
 
 | Task | Public API | Source |
 | --- | --- | --- |
-| Vibrate for a fixed duration | `haptic_vibrate(ms)` | `haptics.tg`, `haptics_android.tg` |
-| Impact feedback (light / medium / heavy) | `haptic_impact(style)` | `haptics.tg`, `haptics_android.tg` |
-| Notification feedback (success / warning / error) | `haptic_notification(type)` | `haptics.tg`, `haptics_android.tg` |
-| Selection-changed tick | `haptic_selection()` | `haptics.tg`, `haptics_android.tg` |
+| Vibrate for a fixed duration | `haptic_vibrate(ms)` | `__init__.tg`, `haptics_android.tg` |
+| Impact feedback (light / medium / heavy) | `haptic_impact(style)` | `__init__.tg`, `haptics_android.tg` |
+| Notification feedback (success / warning / error) | `haptic_notification(type)` | `__init__.tg`, `haptics_android.tg` |
+| Selection-changed tick | `haptic_selection()` | `__init__.tg`, `haptics_android.tg` |
 
-`haptics` returns immediately on Windows and Linux (no-op stubs).  `haptics_android` spawns `cmd vibrator vibrate <ms>` on Android 11+ and depends on `tigr-process` for `proc_linux` / `proc_command`.
+`haptics` returns immediately (no-op stubs).  `haptics.haptics_android` spawns `cmd vibrator vibrate <ms>` and depends on `tigr-process` for `proc_linux` / `proc_command`.
 
 ## Source ownership
 
-- `haptics.tg`: no-op stubs; no dependencies; all platforms.
-- `haptics_android.tg`: Android backend via `cmd vibrator vibrate`; depends on `proc_command` and `proc_linux`; android-arm64, android-armv7.
-- `tests/test_haptics_stub.tg`: Windows x64 tests for the stub import.
+- `__init__.tg`: no-op stubs; no dependencies.
+- `haptics_android.tg`: Android backend via `cmd vibrator vibrate`; depends on `proc_command` and `proc_linux`.
+- `tests/test_haptics_stub.tg`: tests for the stub import (Windows x64, Linux x64).
 
 ## Public API
 
-haptics.tg and haptics_android.tg (same signatures)
+`__init__.tg` and `haptics_android.tg` (same signatures)
 
 - `haptic_vibrate(ms: int) -> None` — vibrate for ms milliseconds; no-op / spawns cmd vibrator
 - `haptic_impact(style: str = "medium") -> None` — style: "light" (20 ms), "medium" (50 ms), "heavy" (100 ms)
@@ -30,5 +30,5 @@ haptics.tg and haptics_android.tg (same signatures)
 
 ## Dependencies
 
-- `haptics.tg` → no imports
+- `__init__.tg` → no imports
 - `haptics_android.tg` → `proc_command` (tigr-process), `proc_linux` (tigr-process)

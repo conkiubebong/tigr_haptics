@@ -2,7 +2,7 @@
 
 On Windows and Linux these functions are intentional no-ops: the platform does
 not expose a user-space vibration API that a CLI process can reach.  On Android
-use ``haptics_android`` instead, which calls ``cmd vibrator vibrate``.
+use ``haptics.haptics_android`` instead, which calls ``cmd vibrator vibrate``.
 
 All four functions return immediately without error so callers can call them
 unconditionally and add the Android backend only when targeting Android.

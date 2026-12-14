@@ -1,4 +1,4 @@
-"""Tests for haptics.tg (the stub / no-op backend).
+"""Tests for haptics/__init__.tg (the stub / no-op backend).
 
 All four public functions must return without raising an error on Windows and
 Linux.  Verified targets: windows-x64.
