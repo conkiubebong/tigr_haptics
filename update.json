@@ -1,10 +1,21 @@
 {
   "name": "tigr_haptics",
   "description": "Haptic feedback for Android and iOS: vibrate, impact, notification and selection via cmd vibrator (Android 11+) with no-op stubs on Windows and Linux.",
-  "latest": "",
-  "versions": {},
+  "latest": "v0.1.0",
+  "versions": {
+    "v0.1.0": {
+      "url": "https://github.com/conkiubebong/tigr_haptics/releases/download/v0.1.0/tigr_haptics-v0.1.0.zip",
+      "sha256": "ee197b6fe93cc1626e2e658a8d50722e4c2d52375eeb209244d443ae929dd876",
+      "date": "2026-12-15",
+      "dependencies": {
+        "tigr_process": "v0.4.0"
+      }
+    }
+  },
   "imports": [
     "haptics"
   ],
-  "verified_targets": []
+  "verified_targets": [
+    "windows-x64"
+  ]
 }
