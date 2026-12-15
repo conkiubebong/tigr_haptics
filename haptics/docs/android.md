@@ -4,7 +4,7 @@
 
 ## Current state
 
-**It does not build for `android-arm64` or `android-armv7`.** It runs the command through `proc_linux` from `tigr-process`, which calls `libc.so.6` through `tigr-posix`. With DaoMai 0.2.7 both Android builds stop with an error that Android needs `libc.so`.
+**It does not build for `android-arm64` or `android-armv7`.** It runs the command through `proc_linux` from `tigr_process`, which calls `libc.so.6` through `tigr_posix`. With DaoMai 0.2.7 both Android builds stop with an error that Android needs `libc.so`.
 
 A program that imports it does build for `linux-x64`, but that is not useful for vibration: it needs the Android `cmd vibrator` service. It has never been verified on an Android device.
 
@@ -33,7 +33,7 @@ An unknown impact style counts as `"medium"`, and an unknown notification type a
 
 ## Dependencies
 
-- [`tigr-process`](https://github.com/conkiubebong/tigr-process): `proc_command`, `proc_linux`
-- [`tigr-posix`](https://github.com/conkiubebong/tigr-posix): needed by `proc_linux`
+- [`tigr_process`](https://github.com/conkiubebong/tigr_process): `proc_command`, `proc_linux`
+- [`tigr_posix`](https://github.com/conkiubebong/tigr_posix): needed by `proc_linux`
 
 This module's `update.json` does not declare them, so install them yourself.

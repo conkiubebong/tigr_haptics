@@ -1,6 +1,6 @@
 # Module map
 
-Distribution `tigr-haptics`; import `haptics` (no-op stubs) and its submodule `haptics.haptics_android` (Android backend, does not build for Android yet, see [docs/android.md](docs/android.md)).
+Distribution `tigr_haptics`; import `haptics` (no-op stubs) and its submodule `haptics.haptics_android` (Android backend, does not build for Android yet, see [docs/android.md](docs/android.md)).
 
 ## Capabilities
 
@@ -11,7 +11,7 @@ Distribution `tigr-haptics`; import `haptics` (no-op stubs) and its submodule `h
 | Notification feedback (success / warning / error) | `haptic_notification(type)` | `__init__.tg`, `haptics_android.tg` |
 | Selection-changed tick | `haptic_selection()` | `__init__.tg`, `haptics_android.tg` |
 
-`haptics` returns immediately (no-op stubs).  `haptics.haptics_android` spawns `cmd vibrator vibrate <ms>` and depends on `tigr-process` for `proc_linux` / `proc_command`.
+`haptics` returns immediately (no-op stubs).  `haptics.haptics_android` spawns `cmd vibrator vibrate <ms>` and depends on `tigr_process` for `proc_linux` / `proc_command`.
 
 ## Source ownership
 
@@ -31,4 +31,4 @@ Distribution `tigr-haptics`; import `haptics` (no-op stubs) and its submodule `h
 ## Dependencies
 
 - `__init__.tg` → no imports
-- `haptics_android.tg` → `proc_command` (tigr-process), `proc_linux` (tigr-process)
+- `haptics_android.tg` → `proc_command` (tigr_process), `proc_linux` (tigr_process)

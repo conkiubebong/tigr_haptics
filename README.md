@@ -1,4 +1,4 @@
-# tigr-haptics
+# tigr_haptics
 
 Haptic feedback calls for Tigr: vibrate, impact, notification and selection.
 
@@ -7,7 +7,7 @@ Haptic feedback calls for Tigr: vibrate, impact, notification and selection.
 ## Install
 
 ```sh
-daomai install tigr-haptics
+daomai install tigr_haptics
 ```
 
 ## Quick start

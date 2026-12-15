@@ -1,4 +1,4 @@
-# tigr-haptics documentation
+# tigr_haptics documentation
 
 - [Usage](usage.md): the four functions and the no-op `haptics` import.
 - [Android backend](android.md): what `haptics.haptics_android` does, durations, and its current build limits.
